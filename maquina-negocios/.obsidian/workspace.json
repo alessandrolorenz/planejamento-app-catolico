@@ -1,0 +1,235 @@
+{
+  "main": {
+    "id": "626eb1f4ceb020ef",
+    "type": "split",
+    "children": [
+      {
+        "id": "a8af71e63bda0929",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "768735e5c3725ed5",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "02-produto/desenho/ui.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "ui"
+            }
+          },
+          {
+            "id": "a51887e1ab801f4e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "02-produto/aplicacao/desenvolvimento/8-exportar-ebook.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "8-exportar-ebook"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "91578c444db75565",
+    "type": "split",
+    "children": [
+      {
+        "id": "f9ec458ea3c696d1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a7e6480d564ca2a1",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "dabe00ac377287cb",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "fc4a5404325d9bf2",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 239.50043487548828
+  },
+  "right": {
+    "id": "48aa5940ae0df50e",
+    "type": "split",
+    "children": [
+      {
+        "id": "1f9186068fbc7927",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a29b612618abe3ad",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Obsidian Essencial/conteudos/VOCÊ VAI VENDER TANTO QUE VAI PARECER ILEGAL.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for VOCÊ VAI VENDER TANTO QUE VAI PARECER ILEGAL"
+            }
+          },
+          {
+            "id": "5498e24fccb19327",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Obsidian Essencial/conteudos/VOCÊ VAI VENDER TANTO QUE VAI PARECER ILEGAL.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from VOCÊ VAI VENDER TANTO QUE VAI PARECER ILEGAL"
+            }
+          },
+          {
+            "id": "cdbd0e70526300aa",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "a9a28a7a0cb0a9a9",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "02-produto/desenho/Drawing 2025-06-12 14.18.52.excalidraw.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário de Drawing 2025-06-12 14.18.52.excalidraw"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 461.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "obsidian-excalidraw-plugin:New drawing": false
+    }
+  },
+  "active": "f27ab5e5a58f7563",
+  "lastOpenFiles": [
+    "02-produto/aplicacao/desenvolvimento/8-exportar-ebook.md",
+    "02-produto/desenho/ui.md",
+    "02-produto/aplicacao/desenvolvimento/7-cadastro-ebook-02.md",
+    "02-produto/planejamento/planejamento.md",
+    "02-produto/aplicacao/desenvolvimento/6-cadastro-ebook-01.md",
+    "02-produto/aplicacao/desenvolvimento/5-categorias-atividades.md",
+    "02-produto/aplicacao/prompt.md",
+    "02-produto/aplicacao/desenvolvimento/4-atividades-json.md",
+    "02-produto/aplicacao/desenvolvimento/3-categorias-json.md",
+    "02-produto/aplicacao/desenvolvimento/2-assinatura.md",
+    "02-produto/aplicacao/desenvolvimento/1-autenticacao.md",
+    "02-produto/planejamento/ui.md",
+    "02-produto/aplicacao/desenvolvimento/5-atividades.md",
+    "02-produto/aplicacao/desenvolvimento/4-script-geracao-atividade-json.md",
+    "02-produto/aplicacao/assets/imagens-categorias/Contos e Fábulas Infantis.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Histórias Bíblicas.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Todas Atividades.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Tesoura e Colagem.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Pré-escrita & Traçado.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Pareamento & Associação.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Lógica & Raciocínio.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Letras & Números.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Jogos & Desafios.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias/Criatividade & Expressão.jpg",
+    "02-produto/aplicacao/assets/imagens-categorias",
+    "02-produto/aplicacao/assets/Categorias",
+    "02-produto/aplicacao/assets/Categorias.zip",
+    "02-produto/aplicacao/assets",
+    "02-produto/aplicacao/pasta sem título",
+    "02-produto/aplicacao/desenvolvimento",
+    "02-produto/aplicacao",
+    "02-produto/planejamento/chatgpt.md",
+    "02-produto/planejamento/manual.md",
+    "awesome-icons.excalidrawlib",
+    "02-produto/planejamento/imagens/v2/profile.png.crdownload",
+    "02-produto/planejamento/imagens/v2/ebooks.png.crdownload",
+    "02-produto/desenho/Sem título.md",
+    "02-produto/desenho/replit-firebase.md",
+    "02-produto/planejamento/Problema.md",
+    "Sem título.md",
+    "comum/conteudo/conteudo.md",
+    "comum/conteudo/core/O que é PSICOMOTRICIDADE.md",
+    "comum/conteudo/core/PLAYFUL GAMES FOR CHILDREN AGED 1 TO 3.md",
+    "comum/conteudo/core/Exercícios para ajudar criança.md",
+    "comum/conteudo/core/DESENVOLVIMENTO PSICOMOTOR.md",
+    "comum/conteudo/core/CURIOSIDADES SOBRE A CRIANÇA DE 2 ANOS.md"
+  ]
+}
