@@ -1,8 +1,12 @@
-# 📘 Documentação do Projeto — Diversão em Papel
+# 📘 Documentação do Projeto — Vida Católica (Checklists Espirituais)
 
 ## 🧩 1. Problema
 
-Você possui um conjunto de apresentações no **Canva**, organizadas por **categorias pedagógicas**. Cada apresentação contém **várias atividades**, que são exportadas como imagens **JPG**. Essas imagens serão armazenadas no **Firebase Storage** e servirão de base para a criação de **eBooks personalizados** com atividades educativas para crianças de 2 a 6 anos. O usuário poderá **selecionar** atividades de diferentes categorias e gerar um **PDF** pronto para impressão.
+Católicos desejam constância em práticas espirituais (oração, sacramentos, leitura, caridade) mas perdem ritmo e visibilidade do progresso. Falta um hub simples para:
+- Organizar práticas diárias e sazonais (Quaresma, Advento, Novenas)
+- Acompanhar progresso (streaks, percentuais)
+- Exportar / compartilhar planos impressos ou em PDF
+- Diferenciar plano gratuito (básico) de planos premium (trilhas guiadas, virtudes, novenas estruturadas)
 
 ## ✅ 2. Requisitos
 
@@ -18,34 +22,34 @@ Você possui um conjunto de apresentações no **Canva**, organizadas por **cate
     - Senha
 - Consultar status da **assinatura ativa** (sim/não)
 
-#### 📁 Catálogo de Conteúdo
+#### 📁 Catálogo de Práticas
 
-- Consultar lista de **categorias**
-- Consultar lista de **atividades por categoria**
+- Consultar lista de **dimensões espirituais** (Oração, Liturgia, Estudo, Caridade, Virtudes...)
+- Consultar lista de **práticas por dimensão**
+- Ver detalhes da prática (descrição, tempo estimado, tags)
 
-#### 📚 Gestão de eBooks
+#### ✅ Checklists / Planos
 
-- Criar novo eBook (nome personalizado)
-- Adicionar atividade a um eBook existente
-- Remover atividade de um eBook
-- Alterar ordem das atividades
-- Clonar eBook existente
-- Excluir eBook
-- Consultar eBooks cadastrados
+- Criar checklist pessoal diário
+- Adicionar/remover prática
+- Reordenar práticas
+- Clonar checklist (ex: criar variação de fim de semana)
+- Consultar planos globais públicos (ex: Quaresma)
+- Consultar planos premium (ex: Trilhas de Virtudes) – acesso condicionado a assinatura
 
 #### ☁️ Armazenamento
 
-- Imagens das atividades hospedadas via **Firebase Storage**
-- Cada atividade acessível via **URL pública**
+- Ícones / ilustrações opcionais das práticas em Storage (futuro)
+- Metadados de práticas e planos em Firestore
     
 
-#### 📱 Aplicação Web Progressiva (PWA)
+#### 📱 PWA
 
-- A aplicação deve funcionar como **Web e Mobile**, com suporte offline básico
+- Web + Mobile com cache básico (práticas e plano atual offline)
 
 ## 🧱 3. Modelagem de Dados
 
-### 3.1 Categoria
+### 3.1 Dimensão
 
 ```json
 {
@@ -57,7 +61,7 @@ Você possui um conjunto de apresentações no **Canva**, organizadas por **cate
 }
 ```
 
-### 3.2 Atividade
+### 3.2 Prática
 
 ```json
 {
@@ -71,7 +75,7 @@ Você possui um conjunto de apresentações no **Canva**, organizadas por **cate
 }
 ```
 
-### 3.3 eBook
+### 3.3 Checklist / Plano
 
 ```json
 {
@@ -103,18 +107,16 @@ Essas sugestões não são obrigatórias no escopo atual, mas podem enriquecer a
 
 ### 🌟 Funcionalidades Complementares
 
-- **Modo de visualização em grade** para seleção de atividades no eBook
-- **Filtro por idade sugerida** nas atividades
-- **Busca por palavra-chave**
-- **Modelos prontos de eBooks** (templates)
-- **Favoritar atividades** para acesso rápido
-- **Exportar eBook em modo rascunho ou completo**
-- **Estatísticas de uso** (quantos eBooks criados, atividades favoritas, etc.)
-- **Sistema de comentários ou anotações internas nos eBooks**
-- **Compartilhamento de eBooks com outros usuários (link privado)**
+- Checklists inteligentes (sugerir prática esquecida)
+- Modos de foco (exibir só próxima prática)
+- Favoritar práticas
+- Templates de planos (Virtudes cardeais / teologais)
+- Estatísticas: dias consecutivos, % completude semanal, prática mais ignorada
+- Comentários pessoais / anotações espirituais
+- Compartilhar plano (link leitura)
     
 ### 💬 Notificações e Experiência
 
-- Aviso de **expiração de assinatura**
-- Notificações sobre **novas atividades adicionadas**
-- Gamificação: “Você criou seu primeiro eBook!”, “Parabéns por 100 atividades usadas!”
+- Aviso de expiração de assinatura
+- Notificação de início de tempo litúrgico (ex: “Início da Quaresma amanhã”)
+- Gamificação: “7 dias de constância!”, “30 dias em oração”, insígnias de virtudes

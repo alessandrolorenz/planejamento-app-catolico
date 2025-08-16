@@ -1,18 +1,17 @@
-### 📄 **MODELO DE PROMPT**
+### 📄 Prompt Base – Autenticação (App Vida Católica)
 
-#### 🧩 **Descrição da Funcionalidade**
+Implementar autenticação (Firebase Auth) para o app de checklists espirituais. Usuário cria conta, faz login, logout e é redirecionado para a página principal que exibirá seu checklist diário (placeholder inicial). Preparar estrutura para futura checagem de assinatura.
 
-Desejo implementar uma funcionalidade de autenticação por e-mail e senha utilizando Firebase Authentication. O usuário deve ser capaz de se cadastrar, fazer login e logout de forma segura. A interface será simples, com campos de entrada e feedback visual sobre erros.
-
-#### ✅ **Requisitos Funcionais**
-
-- Permitir cadastro com e-mail e senha.
-- Validar se e-mail já está em uso.
-- Permitir login com e-mail e senha.
-- Redirecionar usuário autenticado para a home.
-- Permitir logout e redirecionamento para a tela de login.
+#### ✅ Requisitos Funcionais
+- Cadastro com email/senha
+- Validação de email existente
+- Login email/senha
+- Logout
+- Redirecionar autenticado para /checklist
+- Estado global do usuário (contexto)
+- Placeholder `assinaturaAtiva` (false default)
     
-#### 📁 **Pastas e Arquivos Permitidos**
+#### 📁 Pastas e Arquivos Permitidos
 
 ```
 /src/components/AuthForm.tsx
@@ -22,7 +21,7 @@ Desejo implementar uma funcionalidade de autenticação por e-mail e senha utili
 ```
 
 
-#### 🔒 **Restrições de Segurança e Boas Práticas**
+#### 🔒 Restrições de Segurança e Boas Práticas
 
 - Não modifique arquivos fora dos listados acima.
 - Não crie nem modifique tabelas de banco de dados sem solicitação explícita.
@@ -33,12 +32,12 @@ Desejo implementar uma funcionalidade de autenticação por e-mail e senha utili
 - Evitar comandos destrutivos ou irreversíveis, como `DELETE`, exceto sob instrução explícita.
 - Assegure-se de não expor dados sensíveis no frontend.
 
-#### 📌 **Orientações de Desenvolvimento Padrão**
+#### 📌 Orientações de Desenvolvimento Padrão
 
 - Usar nomes claros e semânticos para variáveis e funções.
-- Dividir responsabilidades entre componentes (ex: lógica de autenticação separada da UI).
+- Dividir responsabilidades (UI x lógica)
 - Comentar trechos de lógica complexa.
 - Priorizar código limpo, reutilizável e organizado.
-- Validar entradas do usuário sempre que aplicável.
+- Validar email e senha (mín 6 chars)
 - Preferir funções puras e evitar efeitos colaterais não controlados.
 - Priorizar acessibilidade e compatibilidade responsiva na interface.

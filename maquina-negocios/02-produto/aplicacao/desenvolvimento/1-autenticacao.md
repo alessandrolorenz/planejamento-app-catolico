@@ -1,6 +1,6 @@
 ### 🧩 Autenticação e Infraestrutura Firebase
 
-Essa funcionalidade inicializa a base da aplicação “Diversão em Papel” com integração completa ao Firebase. Ela compreende a configuração dos serviços essenciais (Authentication, Firestore e Storage) e a implementação do fluxo de autenticação de usuários por email/senha e Google. Além disso, permite logout, e edição/consulta dos dados do usuário logado.
+Essa funcionalidade inicializa a base da aplicação "Vida Católica" (app de checklists espirituais) com integração ao Firebase. Abrange configuração de Authentication, Firestore e (futuramente) Storage para eventuais assets (ícones de práticas, imagens de planos litúrgicos). Implementa fluxo de cadastro/login (email/senha e Google), logout e edição/consulta dos dados do usuário.
 
 ### ✅ **Requisitos Funcionais**
 
@@ -19,18 +19,15 @@ Essa funcionalidade inicializa a base da aplicação “Diversão em Papel” co
 
 ### ✅ **Requisitos Funcionais da Interface Base**
 
-- Aplicação no **modo claro** (sem suporte a dark mode)
-- Interface responsiva, com **layout unificado para mobile e desktop**
-- **Bottom navigation fixo** com três abas:
-    1. **Home** – Página inicial da aplicação  (Tela VAZIA - Não será implementada agora)
-    2. **eBooks** – Lista de eBooks criados pelo usuário (Tela VAZIA - Não será implementada agora)
-    3. **Perfil** – Dados e configurações do usuário
-- **Header fixo** no topo com:
-    - Botão “menu” (ícone de três listas/hambúrguer) que abre um **drawer lateral**
-    - O drawer conterá apenas estrutura inicial (sem conteúdo funcional neste momento)
-- **Template visual reutilizável** com header + bottom navigation para todas as páginas
-- Layout com bom espaçamento, tipografia clara e design amigável
-- Suporte a rolagem de conteúdo entre o header e o footer (área central)
+- Modo claro (dark mode opcional em backlog)
+- Layout responsivo Web + Mobile
+- Bottom navigation (MVP):
+  1. **Checklists** – Lista de checklists / plano diário
+  2. **Planos** – Planos sazonais (Quaresma, Advento, Novena) / premium
+  3. **Perfil** – Dados do usuário e assinatura
+- Header fixo com botão de menu (drawer futuro: recursos, blog, suporte)
+- Template reutilizável (header + bottom nav)
+- Área central rolável
 
 ### 🔒 **Restrições de Segurança e Boas Práticas**
 
@@ -47,7 +44,7 @@ Essa funcionalidade inicializa a base da aplicação “Diversão em Papel” co
 - Validar os campos de e-mail e senha no front-end antes de enviar
 
 
-# Alterações
+# Regras de Segurança Firestore – Usuários
 
 Aqui estão as **regras de segurança do Firestore** para permitir que **usuários autenticados** possam **ler e escrever apenas seus próprios documentos** dentro da coleção `usuarios`:
 
@@ -66,7 +63,12 @@ service cloud.firestore {
 }
 ```
 
-### ✅ Explicação:
+### ✅ Explicação
 
-- `request.auth != null`: garante que o usuário esteja autenticado.
-- `request.auth.uid == userId`: garante que o usuário só possa acessar o documento cujo ID é igual ao seu `uid` (ID retornado pelo Firebase Auth).
+- `request.auth != null`: usuário autenticado
+- `request.auth.uid == userId`: isola dados pessoais
+
+### 🔜 Próximos (fora deste escopo)
+- Refresh de token automático
+- Persistência de preferência de lembretes (notificações push) em subcoleção `/usuarios/{userId}/preferencias`
+- Inclusão de campo `ultimaEntrada` para métricas de retenção

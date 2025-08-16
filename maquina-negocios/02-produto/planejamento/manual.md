@@ -1,46 +1,32 @@
-# Problema
+# Problema (Reformulado)
 
-- Apresentações no CANVA
-- As apresentações estão organizadas por categorias
-- Dentro de cada apresentação temos várias atividades
-- As atividades são exportadas via JPG
-- Todas as categorias possuem nomes
-- As atividades possuem índice (mas não tem nome)
-- Criar eBooks personalizados com atividades de várias categorias
-- Exportar eBooks via PDF para impressão
+- Falta de constância em práticas espirituais diárias
+- Dificuldade de visualizar progresso (sem métricas simples)
+- Planos sazonais (Quaresma, Advento, Novena) dispersos em PDFs/folhas
+- Necessidade de um checklist simples + exportável + sincronizado
 
 
 # Requisitos
 
-- Armazenar as imagens na nuvem (URL acessível) - Firebase Storage
-- Cadastrar as atividades em um JSON (não funcional)
-- Cadastrar as categorias em um JSON (não funcional)
-- Tornar nossa aplicação PWA (Web + Mobile)
-- Consultar a lista de categorias
-- Consultar as atividades por categoria
-- Manter (CRUD) os eBooks
-	- Criar um novo eBook - Informar o nome
-	- Alterar um eBook existente - automática
-		- Adicionar uma atividade no eBook selecionado
-		- Remover uma atividade
-		- Alterar a ordem das atividades
-	- Excluir um eBook existente
-	- Clonar um eBook existente
-	- Consultar os eBooks cadastrados
-- Consultar informações do usuário logado
-	- Nome
-	- Email
-	- Assinatura Ativa (SIM/NÃO)
-- Alterar as informações do usuário logado
-	- Nome
-	- Senha
-- Cadastrar novo usuário - Firebase Auth/Firestore
-- Login de usuário via email/senha - Firebase Auth
-- Login de usuário via Google - Firebase Auth
+- Catálogo de dimensões espirituais (Oração, Liturgia, Estudo, Caridade, Virtudes...)
+- Lista de práticas (tempo estimado, descrição, tags)
+- CRUD de checklist diário pessoal
+	- Criar (nome opcional)
+	- Adicionar / remover prática
+	- Reordenar
+	- Clonar
+- Planos públicos (ex: Quaresma) somente leitura
+- Planos premium (virtu-des, novenas) condicionados a assinatura
+- Registro de progresso diário + streak
+- Exportar checklist/plano em PDF (checkboxes vazios)
+- Autenticação (email/senha + Google)
+- Perfil (nome, email, assinatura ativa)
+- Alterar nome / senha
+- PWA (offline básico: práticas + plano ativo)
 
-# Modelagem
+# Modelagem (Nova)
 
-1. Model Categoria
+1. Dimensão
 
 ```json
 {
@@ -52,7 +38,7 @@
 }
 ```
 
-2. Atividade
+2. Prática
 
 ```json
 {
@@ -66,7 +52,7 @@
 }
 ```
 
-3. eBook
+3. Checklist / Plano
 
 ```json
 {
@@ -80,6 +66,8 @@
 ```
 
 4. Usuário
+
+Ver arquivo `modelagem-checklists.md` para especificação estendida.
 
 ```json
 {

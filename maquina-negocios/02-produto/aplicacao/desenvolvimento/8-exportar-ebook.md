@@ -1,30 +1,32 @@
-### 📄 Exportar eBooks
+### 📄 Exportar Checklists / Planos Espirituais
 
 #### 🧩 **Descrição da Funcionalidade**
 
- Será adicionado um novo botão na tela de detalhe do eBook que permitirá ao usuário exportar o conteúdo do eBook — composto por imagens de atividades organizadas em sequência — para um arquivo PDF. Esse botão terá destaque visual (cor azul) e, ao ser clicado, iniciará a geração do PDF com as imagens no formato A4. Durante o processo, será exibido um modal com um loader indicando que o eBook está sendo gerado. Após a conclusão, o arquivo será disponibilizado para download (no desktop) ou compartilhamento com outras aplicações (em dispositivos móveis).
+ Botão na tela de detalhe do Plano / Checklist permitirá exportar práticas espirituais (cada item com título + breve instrução + opcional imagem/ícone) para PDF A4 (vertical). Modal de carregamento: “Gerando seu Checklist...”. Ao concluir: download (desktop) ou compartilhamento (mobile).
 #### ✅ **Requisitos Funcionais**
 
-1. **Botão "Exportar para PDF"**
-    - Na tela client/src/pages/DetalheEBookPage.tsx exibir botão destacado (azul) na tela de detalhe do eBook.
-    - Posicionado antes dos botões de "Editar" e "Clonar" (no início e no final da tela).
+1. **Botão "Exportar PDF"**
+  - Página: `client/src/pages/DetalhePlanoPage.tsx` (renomear quando existir)
+  - Destaque visual (primário)
+  - Posições: topo e final
         
 2. **Geração do PDF**
-    - Recuperar as imagens das atividades com base na sequência do array de IDs do eBook.
-    - Cada imagem deve ser renderizada em uma página no formato A4 (orientação vertical).
-    - As imagens devem ser carregadas via URL previamente cadastrada.
-    - Caso necessário instalar biblioteca para geração do PDF.
+  - Iterar itens do checklist (ordem)
+  - Página: título do plano + data/período
+  - Cada item: título, descrição curta, checkbox vazio
+  - Opcional: ícone (SVG inline ou PNG) pequeno à esquerda
+  - Biblioteca PDF (ex: jspdf + autotable) – confirmar dependência depois
         
 3. **Processamento com Feedback**
-    - Exibir modal com loading animado e texto: “Gerando seu eBook...”
-    - Fechar o modal automaticamente após finalização do PDF.
+  - Modal “Gerando seu Checklist...”
+  - Fechar após criar blob
         
 4. **Download/Compartilhamento**
-    - Em **dispositivos móveis**: abrir menu nativo de compartilhamento (ex: WhatsApp, e-mail, drive).
-    - Em **desktop**: iniciar download automático do arquivo PDF gerado.
+  - Mobile: share sheet nativo
+  - Desktop: download automático nome: `checklist_<slug>_<YYYY-MM-DD>.pdf`
         
 5. **Mensagens de Erro**    
-    - Caso ocorra falha na geração ou carregamento das imagens, exibir mensagem: “Não foi possível gerar o eBook. Tente novamente mais tarde.”
+    - Falha: “Não foi possível gerar o PDF. Tente novamente.”
     
 #### 📁 **Pastas e Arquivos Permitidos**
 
@@ -37,7 +39,7 @@ client/src/contexts (criar contexto se necessário)
 client/src/hooks (criar hooks se necessário)
 ```
 
-Observação: as informações de ebooks devem ser acessíveis e compartilhadas em todas as telas da aplicação
+Observação: dados de planos/checklists devem ser acessíveis globalmente (contexto ou query cache)
 
 #### 🔒 **Restrições de Segurança e Boas Práticas**
 
@@ -62,7 +64,7 @@ Observação: as informações de ebooks devem ser acessíveis e compartilhadas 
 
 #### Informações sobre o Banco de dados
 
-Os dados de eBooks são armazenados na coleção `/usuarios/{userId}/ebooks/{ebookId}`
+Coleção alvo proposta: `/usuarios/{userId}/checklists/{checklistId}`
 
 - Regras atuais do Firestore
 
@@ -91,15 +93,17 @@ service cloud.firestore {
 ```
 
 
-#### Modelo para eBook
+#### Modelo para Checklist / Plano
 
 ```json
 {
-	"id": "3956fdee-4ef7-403a-bd35-d1d155dca974",
-	"nome": "Atividades de Férias do João",
-	"data": "2025-12-23T22:30:00",
-	"atividades": [
-		"f0eed885-7112-4b4d-b124-054821a54e44"
-	]
+  "id": "plano_quaresma_2025",
+  "titulo": "Quaresma – Disciplina Espiritual",
+  "periodo": { "inicio": "2025-03-05", "fim": "2025-04-20" },
+  "itens": [
+    { "praticaId": "terco_diario", "ordem": 1, "descricao": "Rezar o terço completo" },
+    { "praticaId": "lectio_evangelho", "ordem": 2, "descricao": "Ler e meditar o Evangelho do dia" }
+  ],
+  "publico": "premium"
 }
 ```

@@ -41,59 +41,65 @@
 - **Acessibilidade**: Contrastes adequados, textos alternativos e navegação por teclado.
 - **Cache Inteligente**: Via PWA — imagens cacheadas por 1 mês, fontes por 6 meses, dados dinâmicos priorizando rede.
     
-## 🧱 Modelagem de Objetos (Proposta Inicial)
+## ✅ Requisitos Funcionais (Revisado)
 
-### 1. **Usuário**
+1. Autenticação de Usuário
+	- Cadastro / login (email + senha)
+	- Redefinição de senha
+	- Status de assinatura (ativa/inativa)
+2. Catálogo de Práticas
+	- Listar por dimensão espiritual
+	- Ver detalhes (tempo, descrição, tags)
+	- Favoritar (pós-MVP)
+3. Checklists / Planos
+	- Criar checklist diário pessoal
+	- Adicionar/remover/reordenar práticas
+	- Clonar checklist
+	- Consumir planos públicos (Quaresma, Advento)
+	- Acessar planos premium (Virtudes, Novenas guiadas)
+	- Exportar PDF
+4. Sistema de Dimensões
+	- Navegação por dimensão
+	- Filtro por tags
+5. Controle de Acesso
+	- Bloqueio de planos premium sem assinatura
+	- CTA de upgrade
+6. Administração (futuro)
+	- Upload/import de práticas
+	- Criar planos globais
+7. PWA
+	- Offline básico (plano ativo + práticas)
+	- Instalação mobile
 
+## ❎ Requisitos Não Funcionais
 
+- Performance: cache de práticas / lazy import
+- Segurança: regras Firestore rígidas por usuário
+- Escalabilidade: estrutura plana para práticas, índices por dimensão
+- Responsividade: mobile-first
+- Acessibilidade: foco, contraste, ARIA
+- Cache Inteligente: estratégias de stale-while-revalidate para plano ativo
+
+## 🧱 Modelagem de Objetos (Resumo)
+
+Ver `modelagem-checklists.md` para versão completa.
+
+### Usuário
 ```json
-{
-	"id": "user_abc123",
-	"nome": "Maria Souza",
-	"email": "maria@email.com",
-	"assinaturaAtiva": true,
-	"criadoEm": "2025-06-27T10:00:00Z"
-}
+{ "id": "uid", "nome": "Maria", "email": "maria@ex.com", "assinaturaAtiva": true }
 ```
 
-### 2. **Categoria**
-
-
+### Dimensão
 ```json
-{
-	"id": "cat_letras_numeros",
-	"nome": "Letras e Números",
-	"descricao": "Atividades para reconhecer letras e números.",
-	"ordem": 1
-}
+{ "id": "oracao", "nome": "Oração", "ordem": 1 }
 ```
 
-### 3. **Atividade**
-
-
+### Prática
 ```json
-{
-	"id": "atividade_001",
-	"titulo": "Traçar a letra A",
-	"categoriaId": "cat_letras_numeros",
-	"idadeMinima": 3,
-	"imagemUrl": "https://firebasestorage.googleapis.com/v0/b/...",
-	"tags": ["coordenação motora fina", "letras"],
-	"descricao": "Ajuda a criança a reconhecer e traçar a letra A."
-}
+{ "id": "terco_diario", "dimensaoId": "oracao", "titulo": "Rezar o Terço", "frequenciaSugestao": "daily" }
 ```
 
-### 4. **eBook**
-
+### Checklist
 ```json
-{
-	"id": "ebook_001",
-	"usuarioId": "user_abc123",
-	"titulo": "Meu Primeiro eBook",
-	"atividades": [
-		{ "atividadeId": "atividade_001", "ordem": 1 },
-		{ "atividadeId": "atividade_005", "ordem": 2 }
-	],
-	"criadoEm": "2025-06-27T11:00:00Z"
-}
+{ "id": "plano_quaresma_2025", "titulo": "Quaresma – Disciplina", "itens": [{"praticaId": "terco_diario", "ordem":1}] }
 ```

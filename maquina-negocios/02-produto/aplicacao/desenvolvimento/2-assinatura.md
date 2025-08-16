@@ -1,6 +1,8 @@
-# Regras do Firestore
+# Assinatura (Planos Espirituais Premium)
 
-Com base na sua estrutura da coleção `assinaturas` (onde cada **documento é identificado pelo e-mail** do usuário), aqui estão as **regras do Firestore** para garantir que:
+Base: coleção `assinaturas` (documento ID = email). Objetivo: liberar acesso a planos espirituais premium (Planos sazonais, Trilhas de Virtudes, Novenas guiadas).
+
+Regras do Firestore garantem:
 
 - Apenas usuários **logados** possam acessar a coleção;
     
@@ -25,11 +27,11 @@ service cloud.firestore {
 
 
 
-### 📄 Autenticação com Verificação de Assinatura**
+### 📄 Verificação de Assinatura
 
 #### 🧩 **Descrição da Funcionalidade**
 
-Após o login, a aplicação deve consultar a coleção `assinaturas`, onde cada documento é identificado pelo e-mail do usuário autenticado, e verificar se a data da assinatura (`data`) é válida (ou seja, uma data passada).
+Após login: consultar `/assinaturas/{email}` e validar se `dataExpiracao > now()`. (No documento antigo usava `data`.)
 
 Caso a assinatura esteja ativa, a interface do perfil do usuário deverá exibir uma **badge** indicando que ele é assinante. Caso contrário, deverá exibir uma **badge de “Não Assinante”** e um botão de **CTA** (call-to-action) para um link externo (por enquanto: `https://google.com.br`).
 
@@ -38,13 +40,12 @@ Caso a assinatura esteja ativa, a interface do perfil do usuário deverá exibir
 #### ✅ **Requisitos Funcionais**
 
 - Após o login, consultar a coleção `assinaturas` com a chave igual ao e-mail do usuário logado.
-- Verificar se o campo `data` no documento de assinatura é anterior à data atual (`timestamp < now()`).
-- Adicionar ao usuário logado uma flag para informar se a assinatura está ou não ativa
-- Exibir na tela de perfil:
-    - Se for assinante: badge “Assinante Ativo”
-    - Se **não for assinante**:
-        - badge “Não Assinante”
-        - botão com texto “Assinar Agora” com link para `https://google.com.br`
+- Buscar documento por email
+- Verificar `dataExpiracao > now()`
+- Flag `assinaturaAtiva` no estado do usuário
+- Perfil:
+  - Assinante: badge “Assinante Ativo” + lista de planos premium
+  - Não Assinante: badge “Gratuito” + CTA “Desbloquear Planos Premium” (link placeholder)
             
 
 #### 🔒 **Restrições de Segurança e Boas Práticas**
@@ -57,8 +58,7 @@ Caso a assinatura esteja ativa, a interface do perfil do usuário deverá exibir
 - Assegure-se de não expor dados sensíveis no frontend.
 
 #### 📌 **Orientações de Desenvolvimento Padrão**
-- Usar nomes claros e semânticos para variáveis e funções.
-- Dividir responsabilidades entre componentes (ex: lógica de autenticação separada da UI).
-- Priorizar código limpo, reutilizável e organizado.
-- Preferir funções puras e evitar efeitos colaterais não controlados.
-- Priorizar acessibilidade e compatibilidade responsiva na interface.
+- Separar hook `useAssinaturaStatus`
+- Evitar chamadas redundantes (cache em contexto por sessão)
+- Tratar estado intermediário (carregando / expirou)
+- Preparar métrica simples: dias restantes
